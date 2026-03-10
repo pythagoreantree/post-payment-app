@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: PostPaymentApp
+
+server:
+  port: 8084
