@@ -63,7 +63,7 @@ public class PaymentProcessorService {
 
             paymentRepository.save(payment);
 
-            processedEventRepository.updateStatus(event.getEventId(), COMPLETED);
+            processedEventRepository.updateStatus(event.getEventId(), COMPLETED, LocalDateTime.now());
 
             PaymentProcessedEvent resultEvent = PaymentProcessedEvent.builder()
                     .originalEventId(event.getEventId())
@@ -91,12 +91,12 @@ public class PaymentProcessorService {
             log.error("Payment processing interrupted for {}", event.getEventId());
 
             sendFailureEvent(event, INTERRUPTED);
-            processedEventRepository.updateStatus(event.getEventId(), FAILED);
+            processedEventRepository.updateStatus(event.getEventId(), FAILED, LocalDateTime.now());
         } catch (Exception e) {
             log.error("Payment failed for {}", event.getEventId(), e);
 
             sendFailureEvent(event, FAILED);
-            processedEventRepository.updateStatus(event.getEventId(), FAILED);
+            processedEventRepository.updateStatus(event.getEventId(), FAILED, LocalDateTime.now());
         }
         return CompletableFuture.completedFuture(null);
     }
